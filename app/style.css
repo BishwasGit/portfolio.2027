@@ -355,74 +355,6 @@ h2 span,
   padding: 16px 25px;
   font-size: 15px;
 }
-.art {
-  width: min(46vw, 73vh);
-  aspect-ratio: 1;
-  position: absolute;
-  right: 4.2vw;
-  top: 50%;
-  transform: translateY(-52%);
-}
-.art:before {
-  content: "";
-  position: absolute;
-  inset: -14%;
-  background: radial-gradient(var(--muted) 0.8px, transparent 1px) 0 0/21px 21px;
-  opacity: 0.23;
-  mask-image: radial-gradient(ellipse, black 36%, transparent 71%);
-}
-.art:after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 22%;
-  width: 60%;
-  height: 6%;
-  background: #2740aa40;
-  border-radius: 50%;
-  filter: blur(17px);
-  z-index: -1;
-}
-.visual,
-.visual img,
-#canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.ready img {
-  opacity: 0;
-}
-.tile {
-  position: absolute;
-  width: 14%;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 26%;
-  background: var(--glass);
-  box-shadow:
-    0 14px 35px #0925791a,
-    inset 0 0 0 1px #fff9;
-  backdrop-filter: blur(13px);
-  color: var(--blue);
-}
-.tile svg {
-  width: 52%;
-  height: 52%;
-  stroke-width: 2.2;
-}
-.code {
-  right: 3%;
-  top: 9%;
-  transform: rotate(13deg);
-}
-.layers {
-  left: 3%;
-  bottom: 25%;
-  transform: rotate(-13deg);
-}
 .more {
   gap: 12px;
   margin-top: 24px;
@@ -556,9 +488,11 @@ h2 span,
     min-height: 60vh;
   }
   #home {
+    min-height: calc(100svh - 74px);
     flex-direction: column;
     align-items: start;
-    padding-bottom: 20px;
+    justify-content: flex-start;
+    padding-top: clamp(38px, 8svh, 100px);
   }
   #home .copy {
     width: 100%;
@@ -566,14 +500,6 @@ h2 span,
   .copy h1 {
     font-size: min(17vw, 100px);
     margin: 20px 0;
-  }
-  .art {
-    position: relative;
-    right: auto;
-    top: auto;
-    transform: none;
-    width: min(95%, 440px);
-    margin: 25px auto 0;
   }
   .actions {
     gap: 9px;
@@ -684,9 +610,6 @@ footer {
 .facts b {
   color: var(--blue);
   font-size: 30px;
-}
-.visual {
-  background: radial-gradient(ellipse, #244aff09, transparent 68%);
 }
 @media (min-width: 1450px) {
   .contents-panel {
@@ -1244,8 +1167,4 @@ footer {
     padding: 16px 4vw;
     gap: 6px;
   }
-}
-
-.tile.layers svg {
-  stroke-width: 0;
 }

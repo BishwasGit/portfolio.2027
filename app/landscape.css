@@ -32,7 +32,7 @@
   background-image: url(/peaks.webp);
   width: max(325%, 150svh);
   height: 61%;
-  --drop: calc(28% - var(--reveal) * 28%);
+  --drop: calc(15% - var(--reveal) * 15%);
   opacity: 0.66;
   mask-image: linear-gradient(
     transparent,
@@ -56,7 +56,7 @@
   box-shadow: 0 0 55px #ffae6955;
   left: 72%;
   bottom: 39%;
-  transform: translate3d(calc(35vw - 50vw * var(--travel)), 0, 0);
+  transform: translate3d(calc(-45vw * var(--travel)), 0, 0);
 }
 @media (max-width: 720px) {
   .peaks {
@@ -106,9 +106,10 @@
     top: auto;
   }
   .peaks {
-    width: 140%;
+    width: 122%;
     height: min(95%, 50vw);
-    --drop: calc(40% - var(--reveal) * 40%);
+    --drop: calc(6% - var(--reveal) * 6%);
+    transform: translate3d(calc(-13cqw - 9cqw * var(--travel)), var(--drop), 0);
   }
   .foothills {
     width: 186%;
@@ -117,12 +118,8 @@
   }
   .landscape .sunrise {
     bottom: min(72%, 37vw);
-    left: 102%;
-    transform: translate3d(
-      calc(-16vw * var(--reveal) - 24vw * var(--travel)),
-      0,
-      0
-    );
+    left: 71%;
+    transform: translate3d(calc(-9vw * var(--travel)), 0, 0);
   }
   .landscape::after {
     background: linear-gradient(

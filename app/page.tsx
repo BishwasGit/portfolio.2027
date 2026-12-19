@@ -4,18 +4,9 @@ import { Schema, person, base } from "@/components/seo";
 import { About, Timeline, Projects } from "@/components/Sections";
 import ContactPanel from "@/components/ContactPanel";
 import Skills from "@/components/Skills";
-import { SiReact } from "react-icons/si";
 import { Cards } from "@/components/Listing";
-import {
-  ArrowUpRight,
-  ArrowRight,
-  Mail,
-  MapPin,
-  CodeXml,
-  Orbit,
-} from "lucide-react";
+import { ArrowUpRight, ArrowRight, Mail, MapPin, Orbit } from "lucide-react";
 import Stage from "@/components/Stage";
-import Image from "next/image";
 import "./landscape.css";
 export default function Home() {
   return (
@@ -78,26 +69,6 @@ export default function Home() {
               <Link prefetch={false} className="pill" href="/contact">
                 <Mail /> Get in touch
               </Link>
-            </div>
-          </div>
-          <div className="art" aria-hidden="true">
-            <div className="visual">
-              <Image
-                src="/workspace.webp"
-                width={840}
-                height={840}
-                fetchPriority="high"
-                loading="eager"
-                unoptimized
-                alt=""
-              />
-              <div id="canvas" />
-            </div>
-            <div className="tile code">
-              <CodeXml />
-            </div>
-            <div className="tile layers">
-              <SiReact />
             </div>
           </div>
         </section>

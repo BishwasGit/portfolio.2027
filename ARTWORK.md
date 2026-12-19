@@ -12,4 +12,4 @@ Use case: illustration-story. Create a single very wide 3:1 full-bleed landscape
 
 ## Other art
 
-The hero laptop and fallback render use the geometry in components/laptop.ts. The project gallery draws its cards once onto canvas textures in components/gallery.ts. The gallery interaction takes inspiration from [SBS Story Line](https://www.sbs.com.au/storyline/) and [Distil Immersive’s description](https://www.distil.im/projects/storyline). All project artwork and navigation were implemented locally.
+The project gallery draws its cards once onto canvas textures in components/gallery.ts. The gallery interaction takes inspiration from [SBS Story Line](https://www.sbs.com.au/storyline/) and [Distil Immersive’s description](https://www.distil.im/projects/storyline). All project artwork and navigation were implemented locally.

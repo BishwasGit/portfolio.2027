@@ -1,10 +1,7 @@
 "use client";
 import { ArrowLeft, ArrowRight, Mouse } from "lucide-react";
-import { createPortal } from "react-dom";
 import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
 import { sections, profile } from "@/content/profile";
-const Scene = dynamic(() => import("./Scene"), { ssr: false });
 
 // Follow the native scroll offset, including touch, anchor jumps and resizing.
 // Keep fractional progress outside React so it never re-renders the panels.
@@ -49,7 +46,6 @@ function bindLandscape(track: HTMLElement, desktop: MediaQueryList) {
 
 export default function Stage({ location }: { location: React.ReactNode }) {
   const [index, set] = useState(0),
-    [mount, show] = useState<HTMLElement | null>(null),
     [load, progress] = useState(0);
   useEffect(() => {
     const track = document.querySelector<HTMLElement>(".track")!;
@@ -86,8 +82,7 @@ export default function Stage({ location }: { location: React.ReactNode }) {
     function setup() {
       stop();
       if (!media.matches) return;
-      let alive = true,
-        last = 0,
+      let last = 0,
         x = 0,
         start = 0,
         drag = false;
@@ -103,7 +98,6 @@ export default function Stage({ location }: { location: React.ReactNode }) {
           return;
         const target = e.target as Element;
         if (target.closest("textarea")) return;
-        // Hero decoration extends beyond its clipped panel and cannot scroll.
         const panel = target.closest("section:not(#home)");
         if (
           panel &&
@@ -165,43 +159,7 @@ export default function Stage({ location }: { location: React.ReactNode }) {
       track.addEventListener("lostpointercapture", up);
       window.addEventListener("keydown", keys);
       update();
-      let kill = () => {};
-      const timer = setTimeout(async () => {
-        if (
-          !(navigator as Navigator & { connection?: { saveData?: boolean } })
-            .connection?.saveData &&
-          navigator.hardwareConcurrency >= 4 &&
-          document.createElement("canvas").getContext("webgl2")
-        )
-          show(document.getElementById("canvas"));
-        const [{ gsap }, { ScrollTrigger }] = await Promise.all([
-          import("gsap"),
-          import("gsap/ScrollTrigger"),
-        ]);
-        if (!alive) return;
-        gsap.registerPlugin(ScrollTrigger);
-        const tween = gsap.to(".visual", {
-          xPercent: 23,
-          rotation: 13,
-          ease: "none",
-          scrollTrigger: {
-            scroller: track,
-            horizontal: true,
-            start: 0,
-            end: () => track.clientWidth,
-            scrub: true,
-          },
-        });
-        kill = () => {
-          tween.scrollTrigger?.kill();
-          tween.revert();
-        };
-      }, 1300);
       stop = () => {
-        alive = false;
-        kill();
-        clearTimeout(timer);
-        show(null);
         track.removeEventListener("wheel", wheel);
         track.removeEventListener("pointerdown", down);
         track.removeEventListener("pointermove", move);
@@ -238,7 +196,6 @@ export default function Stage({ location }: { location: React.ReactNode }) {
   }, []);
   return (
     <>
-      {mount && createPortal(<Scene active={!index} />, mount)}
       {load > 0 && load <= 100 && (
         <div className="intro" aria-hidden="true">
           <div className="preview-cards">

@@ -13,6 +13,7 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(origin);
   await page.waitForSelector('[data-panel="0"]');
+  assert.equal(await page.locator("#home canvas, #home img").count(), 0);
   assert.equal(await page.locator(".skill-set li").count(), 19);
   const colors = await page
     .locator(".skill-set li")

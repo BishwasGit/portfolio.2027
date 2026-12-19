@@ -14,7 +14,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.webp">
-  <img src="docs/images/home.webp" width="100%" alt="Portfolio homepage with a floating 3D laptop above an illustrated Himalayan landscape">
+  <img src="docs/images/home.webp" width="100%" alt="Portfolio homepage with a sunrise over the illustrated Himalayas">
 </picture>
 
 The homepage moves through seven sections against a layered Himalayan landscape. **Explore in 3D** opens a free-moving gallery of project cards. The same projects are available as a list, with individual pages and links to public source repositories.
@@ -58,8 +58,8 @@ Open [localhost:3000](http://localhost:3000). To try optional services, copy [`.
 ### How it works
 
 - **Next.js 16, React 19 and TypeScript** render the page content and metadata. Tailwind CSS and CSS variables provide shared styles and themes.
-- **Three.js and React Three Fiber** render the laptop. A static render appears on first paint and remains available on low-power devices. The project explorer loads separately and draws its cards onto canvas textures.
-- **GSAP and Framer Motion** handle the hero and transitions. The scroll position moves the peaks and foothills at different speeds. See [artwork and asset sources](ARTWORK.md).
+- **Three.js** loads on demand in the project explorer and draws the cards onto canvas textures. The homepage works without WebGL.
+- **Framer Motion** handles page transitions. The scroll position moves the peaks and foothills at different speeds. See [artwork and asset sources](ARTWORK.md).
 - **MDX and Zod** keep posts in the repository and validate frontmatter. The build generates route metadata, structured data, sitemap entries and social cards.
 
 ## Writing and content
@@ -104,7 +104,7 @@ The tests use Playwright with Microsoft Edge by default. Set `BROWSER_CHANNEL` f
 
 ## Deploy to Vercel
 
-1. Import `BishwasGit/portfolio.2027` using the Next.js preset and the repository root.
+1. Connect `BishwasGit/portfolio.2027` to Vercel with the Next.js preset and repository root. Set the production branch to `main`. [vercel.json](vercel.json) explicitly enables deployments for pushes to `main`. The Git integration must be connected in Vercel.
 2. Set `SITE_URL` to the public HTTPS origin without a trailing slash and `SHOW_DRAFTS=false` for production. Add any optional integrations below to the appropriate environment.
 3. Check a preview, then connect the production domain. Verify canonical links, `/sitemap.xml`, `/robots.txt`, `/rss.xml`, `/atom.xml`, a post’s social card and the 404 page.
 
