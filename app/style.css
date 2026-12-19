@@ -54,6 +54,68 @@ nav {
 }
 .tools {
   gap: 8px;
+  white-space: nowrap;
+}
+.tools .ink {
+  margin-left: 0;
+}
+.tools .contact-mail {
+  display: none;
+}
+.tools .explore-link {
+  color: var(--blue);
+  border-color: color-mix(in srgb, var(--blue) 28%, transparent);
+  background: color-mix(in srgb, var(--blue) 7%, var(--bg));
+  padding: 12px 18px;
+}
+.tools .explore-link:is(:hover, [aria-current]) {
+  color: white;
+  background: #244aff;
+}
+@media (min-width: 941px) and (max-width: 1140px) {
+  header {
+    padding-inline: 3vw;
+  }
+  nav {
+    gap: 1.5vw;
+    font-size: 13px;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .tools .pill {
+    padding-inline: 13px;
+  }
+}
+@media (max-width: 500px) {
+  header {
+    padding-inline: 4vw;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .tools .ink {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+  }
+  .tools .ink span,
+  .tools .contact-arrow {
+    display: none;
+  }
+  .tools .contact-mail {
+    display: block;
+  }
+  .tools .explore-link {
+    font-size: 13px;
+    gap: 6px;
+    padding: 10px 12px;
+  }
+}
+@media (max-width: 350px) {
+  .tools .explore-link svg {
+    display: none;
+  }
 }
 button,
 .pill {

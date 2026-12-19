@@ -42,7 +42,10 @@ try {
   await page.waitForTimeout(650);
   assert.equal(await page.locator("html").getAttribute("data-panel"), "6");
   assert.equal(await page.locator(".socials a").count(), 4);
-  await page.goto(origin + "/projects/explore");
+  const explore = page.locator('header a[href="/projects/explore"]');
+  await explore.click();
+  await page.waitForURL("**/projects/explore");
+  assert.equal(await explore.getAttribute("aria-current"), "page");
   const canvas = page.locator(".gallery canvas");
   await page.waitForSelector(".gallery-controls");
   await canvas.focus();
@@ -64,7 +67,12 @@ try {
   await page.mouse.wheel(0, 800);
   await page.waitForTimeout(750);
   assert.deepEqual(await scenery(), still);
-  await page.goto(origin + "/projects/explore");
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.evaluate(() => window.scrollTo(0, 900));
+  assert.ok(await explore.isVisible());
+  assert.ok((await explore.boundingBox()).y < 74);
+  assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+  await explore.click();
   await page.getByText("Start 3D view").waitFor();
   assert.ok((await page.locator(".gallery-fallback a").count()) >= 6);
   assert.deepEqual(errors, []);

@@ -47,6 +47,7 @@ export default function Extras({ posts }: { posts: string[][] }) {
     [allowed, set] = useState<string | null>("waiting"),
     [top, back] = useState(false);
   const links = [
+    ["Explore in 3D", "/projects/explore"],
     ...sections.map((s, i) => [
       s,
       i === 0
