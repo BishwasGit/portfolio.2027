@@ -15,7 +15,7 @@ export default function Home(){return <>
 <p>Building thoughtful digital experiences across<br className="wide"/> the frontend and backend.</p>
 <div className="actions"><Link prefetch={false} className="pill primary" href="#projects">View projects <ArrowUpRight/></Link><Link prefetch={false} className="pill" href="/contact"><Mail/> Get in touch</Link></div>
 </div>
-<div className="art" aria-hidden="true"><div className="visual"><Image src="/knot.webp" width={1500} height={1500} preload unoptimized alt=""/><div id="canvas"/></div><div className="tile code"><CodeXml/></div><div className="tile layers"><Layers3/></div></div></section>
+<div className="art" aria-hidden="true"><div className="visual"><Image src="/knot-small.webp" width={840} height={840} fetchPriority="high" loading="eager" unoptimized alt=""/><div id="canvas"/></div><div className="tile code"><CodeXml/></div><div className="tile layers"><Layers3/></div></div></section>
 <section id="about"><div><small>01 / About</small><h2>About me<span>.</span></h2><About/><Link prefetch={false} className="more" href="/about">More about me <ArrowUpRight/></Link></div></section>
 <section id="experience"><div><small>02 / Career</small><h2>Experience</h2><Timeline/></div></section>
 <section id="skills"><div><small>03 / Toolkit</small><h2>Skills</h2><div className="flex flex-wrap gap-3">{p.skills.map(s=><span className="pill" key={s}>{s}</span>)}</div><div className="marquee"><div>{[...p.skills,...p.skills].join('  /  ')}</div></div></div></section>
@@ -26,4 +26,5 @@ export default function Home(){return <>
 <Stage location={<><MapPin/> Kathmandu, Nepal</>}/></>}
 
 import Link from 'next/link'
+
 
