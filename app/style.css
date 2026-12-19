@@ -26,3 +26,13 @@ h3{font-size:24px}
 p{color:var(--muted);line-height:1.75;margin:16px 0}
 @media(max-width:940px){header{height:74px}nav{display:none}.ink{margin:0;padding:10px 14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.card,input,textarea{display:block;background:var(--glass);padding:22px;border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px)}
+.card{transition:transform .25s,border-color .25s}
+a.card:hover{border-color:var(--blue);transform:perspective(700px) rotateX(3deg) translateY(-3px)}
+small,.label{display:block;color:var(--blue);font:600 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+input,textarea{width:100%;padding:15px;margin:10px 0}
+.read{position:fixed;inset:0 0 auto;height:3px;transform:scaleX(var(--read,0));transform-origin:left;background:var(--blue);z-index:11}
+.post h2{font-size:34px;scroll-margin-top:110px}.post p{font-size:19px}.post p a{text-decoration:underline}
+

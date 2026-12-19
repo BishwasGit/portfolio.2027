@@ -1,0 +1,19 @@
+---
+title: "A small Laravel form with clear errors"
+description: "Separate input validation from delivery and test each outcome."
+date: "2026-12-02"
+updated: "2026-12-05"
+tags: ["laravel","backend"]
+cover: "/og/laravel-forms"
+slug: laravel-forms
+readingTime: 1
+draft: true
+---
+
+## Define the input
+
+A contact form needs a reply address and a message. In a Laravel Form Request, mark both as required, validate the address as email and limit the message length. Pass only validated fields to the mailer.
+
+## Test the failure path
+
+Use Mail::fake() in a feature test. Submit a malformed address and assert that the session contains an email error and no mail went out. Then submit valid data and check the intended recipient. This keeps the test independent of a live inbox.

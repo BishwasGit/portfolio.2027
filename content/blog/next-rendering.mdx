@@ -1,0 +1,19 @@
+---
+title: "What reaches the browser in Next.js?"
+description: "Inspect the first HTML response before adding client-side interactions."
+date: "2026-12-01"
+updated: "2026-12-05"
+tags: ["nextjs","frontend"]
+cover: "/og/next-rendering"
+slug: next-rendering
+readingTime: 1
+draft: true
+---
+
+## Start with the response
+
+Open a page, choose View Source and look for a sentence from the article. The Elements panel shows the current document, which may already include changes made by JavaScript. View Source answers a narrower question. Did the server send the words?
+
+## Draw a boundary
+
+Keep the article in a Server Component. Pass its URL into a small client component for the copy button. Reload with JavaScript disabled and follow a link to another article. The copy button can wait for hydration. Reading should work immediately.
