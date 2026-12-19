@@ -2,10 +2,10 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Float } from "@react-three/drei/core/Float";
 import { useEffect, useMemo, useRef } from "react";
-import { sculpture } from "./sculpture";
+import { laptop } from "./laptop";
 import type { Group } from "three";
 function Art() {
-  const model = useMemo(() => sculpture(), []);
+  const model = useMemo(() => laptop(), []);
   const tilt = useRef(0);
   useEffect(() => {
     const change = (e: DeviceOrientationEvent) => {
@@ -19,8 +19,8 @@ function Art() {
     if (gl.info.render.calls > 0)
       gl.domElement.closest(".visual")?.classList.add("ready");
     const r = ref.current!.rotation;
-    r.x += (-pointer.y * 0.22 - r.x) * 0.06;
-    r.y += (pointer.x * 0.32 + tilt.current * 0.14 - r.y) * 0.06;
+    r.x += (-pointer.y * 0.11 - r.x) * 0.06;
+    r.y += (pointer.x * 0.21 + tilt.current * 0.14 - r.y) * 0.06;
   });
   return (
     <Float speed={1.6} rotationIntensity={0.35} floatIntensity={0.35}>

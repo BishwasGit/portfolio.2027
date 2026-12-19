@@ -26,26 +26,34 @@ export function Timeline() {
     </div>
   );
 }
-export function Projects({ limit = 8 }: { limit?: number }) {
+export function Projects({ limit = p.projects.length }: { limit?: number }) {
   return (
     <div className="cards">
       {p.projects.slice(0, limit).map((x, i) => (
-        <Link
-          prefetch={false}
-          key={x.slug}
-          className="card project"
-          data-name={x.name}
-          href={"/projects/" + x.slug}
-        >
+        <div key={x.slug} className="card project">
           <small>
-            0{i + 1} / {x.type}
+            {String(i + 1).padStart(2, "0")} / {x.type}
           </small>
           <h3>
-            {x.name}
-            <ArrowUpRight className="float-right" />
+            <Link href={"/projects/" + x.slug} prefetch={false}>
+              {x.name}
+              <ArrowUpRight />
+            </Link>
           </h3>
-          <p>{x.stack}</p>
-        </Link>
+          {x.description && <p>{x.description}</p>}
+          <div className="project-footer">
+            <span>{x.stack}</span>
+            {x.repositories && (
+              <a
+                href={p.socials.GitHub + "/" + x.repositories[0]}
+                aria-label={x.name + " on GitHub"}
+                title="View source on GitHub"
+              >
+                <FaGithub />
+              </a>
+            )}
+          </div>
+        </div>
       ))}
     </div>
   );
@@ -62,3 +70,4 @@ export function Contact() {
 }
 
 import Link from "next/link";
+import { FaGithub } from "react-icons/fa6";

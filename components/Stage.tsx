@@ -3,8 +3,50 @@ import { ArrowLeft, ArrowRight, Mouse } from "lucide-react";
 import { createPortal } from "react-dom";
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { sections } from "@/content/profile";
+import { sections, profile } from "@/content/profile";
 const Scene = dynamic(() => import("./Scene"), { ssr: false });
+
+// Follow the native scroll offset, including touch, anchor jumps and resizing.
+// Keep fractional progress outside React so it never re-renders the panels.
+function bindLandscape(track: HTMLElement, desktop: MediaQueryList) {
+  const landscape = document.querySelector<HTMLElement>(".landscape")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let frame = 0;
+  function paint() {
+    frame = 0;
+    const root = document.documentElement;
+    const distance = desktop.matches
+      ? track.scrollWidth - track.clientWidth
+      : root.scrollHeight - root.clientHeight;
+    const offset = desktop.matches ? track.scrollLeft : window.scrollY;
+    const fraction = Math.max(0, Math.min(1, offset / Math.max(1, distance)));
+    landscape.style.setProperty("--travel", String(fraction));
+  }
+  function schedule() {
+    if (!frame && !reduced.matches) frame = requestAnimationFrame(paint);
+  }
+  function reset() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    landscape.style.removeProperty("--travel");
+    schedule();
+  }
+  const resize = new ResizeObserver(schedule);
+  resize.observe(track);
+  resize.observe(landscape);
+  reduced.addEventListener("change", reset);
+  track.addEventListener("scroll", schedule);
+  window.addEventListener("scroll", schedule);
+  schedule();
+  return () => {
+    cancelAnimationFrame(frame);
+    resize.disconnect();
+    reduced.removeEventListener("change", reset);
+    track.removeEventListener("scroll", schedule);
+    window.removeEventListener("scroll", schedule);
+  };
+}
+
 export default function Stage({ location }: { location: React.ReactNode }) {
   const [index, set] = useState(0),
     [mount, show] = useState<HTMLElement | null>(null),
@@ -14,6 +56,7 @@ export default function Stage({ location }: { location: React.ReactNode }) {
     const media = matchMedia(
       "(min-width: 960px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)",
     );
+    const unbindLandscape = bindLandscape(track, media);
     const observer = new IntersectionObserver((entries) =>
       entries.forEach((e) => {
         if (
@@ -58,13 +101,31 @@ export default function Stage({ location }: { location: React.ReactNode }) {
       const wheel = (e: WheelEvent) => {
         if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY)
           return;
+        const target = e.target as Element;
+        if (target.closest("textarea")) return;
+        // Hero decoration extends beyond its clipped panel and cannot scroll.
+        const panel = target.closest("section:not(#home)");
+        if (
+          panel &&
+          (e.deltaY < 0
+            ? panel.scrollTop > 0
+            : panel.scrollTop + panel.clientHeight < panel.scrollHeight - 1)
+        )
+          return;
         e.preventDefault();
         const now = performance.now();
         if (now - last > 280 || last === 0) go(Math.sign(e.deltaY));
         last = now;
       };
       const keys = (e: KeyboardEvent) => {
-        if (document.querySelector("dialog[open]") || e.altKey) return;
+        if (
+          document.querySelector("dialog[open]") ||
+          e.altKey ||
+          (e.target as Element).closest?.(
+            "input,textarea,select,[contenteditable]",
+          )
+        )
+          return;
         if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
           e.preventDefault();
           go(e.key === "ArrowRight" ? 1 : -1);
@@ -73,7 +134,7 @@ export default function Stage({ location }: { location: React.ReactNode }) {
       const down = (e: PointerEvent) => {
         if (
           e.pointerType !== "mouse" ||
-          (e.target as Element).closest("a,button")
+          (e.target as Element).closest("a,button,form")
         )
           return;
         x = e.clientX;
@@ -160,12 +221,13 @@ export default function Stage({ location }: { location: React.ReactNode }) {
         n += 5;
         progress(n);
         if (n >= 105) clearInterval(tick);
-      }, 32);
+      }, 65);
     }
     setup();
     media.addEventListener("change", setup);
     track.addEventListener("scroll", update);
     return () => {
+      unbindLandscape();
       observer.disconnect();
       stop();
       clearInterval(tick);
@@ -179,7 +241,12 @@ export default function Stage({ location }: { location: React.ReactNode }) {
       {mount && createPortal(<Scene active={!index} />, mount)}
       {load > 0 && load <= 100 && (
         <div className="intro" aria-hidden="true">
-          BS. / {load}%
+          <div className="preview-cards">
+            {profile.projects.slice(0, 3).map((p) => (
+              <span key={p.slug}>{p.name}</span>
+            ))}
+          </div>
+          <strong>BS. / {load}%</strong>
         </div>
       )}
       <div className="rail">

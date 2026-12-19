@@ -1,7 +1,10 @@
 import { profile as p } from "@/content/profile";
 import { posts } from "@/content/posts";
 import { Schema, person, base } from "@/components/seo";
-import { About, Timeline, Projects, Contact } from "@/components/Sections";
+import { About, Timeline, Projects } from "@/components/Sections";
+import ContactPanel from "@/components/ContactPanel";
+import Skills from "@/components/Skills";
+import { SiReact } from "react-icons/si";
 import { Cards } from "@/components/Listing";
 import {
   ArrowUpRight,
@@ -9,13 +12,34 @@ import {
   Mail,
   MapPin,
   CodeXml,
-  Layers3,
+  Orbit,
 } from "lucide-react";
 import Stage from "@/components/Stage";
 import Image from "next/image";
+import "./landscape.css";
 export default function Home() {
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        href="/peaks-mobile.webp"
+        media="(max-width: 720px)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/peaks.webp"
+        media="(width > 720px)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/foothills-mobile.webp"
+        media="(max-width: 720px)"
+      />
       <Schema data={person} />
       <Schema
         data={{
@@ -29,6 +53,11 @@ export default function Home() {
           },
         }}
       />
+      <div className="landscape" aria-hidden="true">
+        <div className="sunrise" />
+        <div className="peaks" />
+        <div className="foothills" />
+      </div>
       <div className="track">
         <section id="home">
           <div className="copy">
@@ -54,7 +83,7 @@ export default function Home() {
           <div className="art" aria-hidden="true">
             <div className="visual">
               <Image
-                src="/knot-small.webp"
+                src="/workspace.webp"
                 width={840}
                 height={840}
                 fetchPriority="high"
@@ -68,7 +97,7 @@ export default function Home() {
               <CodeXml />
             </div>
             <div className="tile layers">
-              <Layers3 />
+              <SiReact />
             </div>
           </div>
         </section>
@@ -99,13 +128,7 @@ export default function Home() {
           <div>
             <small>03 / Toolkit</small>
             <h2>Skills</h2>
-            <div className="flex flex-wrap gap-3">
-              {p.skills.map((s) => (
-                <span className="pill" key={s}>
-                  {s}
-                </span>
-              ))}
-            </div>
+            <Skills />
             <div className="marquee">
               <div>{[...p.skills, ...p.skills].join("  /  ")}</div>
             </div>
@@ -116,9 +139,19 @@ export default function Home() {
             <small>04 / Portfolio</small>
             <h2>Selected projects</h2>
             <Projects limit={3} />
-            <Link prefetch={false} className="more" href="/projects">
-              All projects <ArrowRight />
-            </Link>
+            <div className="project-actions">
+              <Link
+                prefetch={false}
+                className="pill primary"
+                href="/projects/explore"
+              >
+                <Orbit />
+                Explore in 3D
+              </Link>
+              <Link prefetch={false} className="more" href="/projects">
+                All projects <ArrowRight />
+              </Link>
+            </div>
           </div>
         </section>
         <section id="blog">
@@ -132,27 +165,7 @@ export default function Home() {
           </div>
         </section>
         <section id="contact">
-          <div>
-            <small>06 / Contact</small>
-            <h2>
-              Let’s talk<span>.</span>
-            </h2>
-            <Contact />
-            <Link prefetch={false} className="more" href="/contact">
-              Send a message <ArrowUpRight />
-            </Link>
-            <div className="mt-10 flex gap-5 flex-wrap text-sm">
-              <Link prefetch={false} href="/privacy-policy">
-                Privacy policy
-              </Link>
-              <Link prefetch={false} href="/terms">
-                Terms
-              </Link>
-              <Link prefetch={false} href="/disclaimer">
-                Disclaimer
-              </Link>
-            </div>
-          </div>
+          <ContactPanel />
         </section>
       </div>
       <Stage

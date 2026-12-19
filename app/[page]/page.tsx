@@ -1,4 +1,6 @@
-import Form from "@/components/Form";
+import ContactPanel from "@/components/ContactPanel";
+import Link from "next/link";
+import { Orbit } from "lucide-react";
 import { About, Projects, Timeline, Contact } from "@/components/Sections";
 import { meta, Schema, person } from "@/components/seo";
 import { notFound } from "next/navigation";
@@ -16,15 +18,21 @@ const pages: Record<string, [string, string, React.ReactNode]> = {
   projects: [
     "Projects",
     "Web, mobile, API and open-source work by Bishwas Shrestha.",
-    <Projects key="projects" />,
+    <>
+      <Link
+        className="pill primary mb-6 w-fit"
+        prefetch={false}
+        href="/projects/explore"
+      >
+        <Orbit /> Explore in 3D
+      </Link>
+      <Projects />
+    </>,
   ],
   contact: [
     "Contact",
     "Get in touch with Bishwas Shrestha about a project or collaboration.",
-    <>
-      <Contact />
-      <Form />
-    </>,
+    <ContactPanel key="contact" standalone />,
   ],
   "privacy-policy": [
     "Privacy policy",
@@ -96,7 +104,9 @@ export async function generateMetadata(props: Props) {
   return meta(data[0], "/" + page, data[1]);
 }
 export default async function Page(props: Props) {
-  const { data } = await get(props);
+  const { page, data } = await get(props);
+  if (page === "contact")
+    return <article className="contact-page">{data[2]}</article>;
   return (
     <article>
       <h1>{data[0]}</h1>

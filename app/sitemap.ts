@@ -10,6 +10,7 @@ export default function sitemap() {
     "terms",
     "disclaimer",
     "projects",
+    "projects/explore",
     "blog",
     ...profile.projects.map((p) => "projects/" + p.slug),
     ...published.map((p) => "blog/" + p.slug),

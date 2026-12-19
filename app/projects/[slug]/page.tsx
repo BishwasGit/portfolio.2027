@@ -31,12 +31,16 @@ export default async function Project(props: Props) {
       <small>{p.type}</small>
       <h2 className="text-3xl">Technologies</h2>
       <p>{p.stack}</p>
-      {p.description !== "TODO_REPLACE" && <p>{p.description}</p>}
-      {p.url !== "TODO_REPLACE" && (
-        <Link prefetch={false} href={p.url}>
-          View project ↗
-        </Link>
-      )}
+      {p.description && <p>{p.description}</p>}
+      {p.repositories?.map((repo) => (
+        <a
+          key={repo}
+          className="repo-link"
+          href={profile.socials.GitHub + "/" + repo}
+        >
+          {p.repositories?.length === 1 ? "View on GitHub" : repo} ↗
+        </a>
+      ))}
       <Link prefetch={false} className="underline block" href="/contact">
         Ask about {p.name} ↗
       </Link>

@@ -1,0 +1,172 @@
+/* One continuous panorama beneath the seven transparent panels. */
+.landscape {
+  --height: calc(100dvh - 74px);
+  --travel: 0;
+  --reveal: min(1, calc(var(--travel) * 6));
+  position: sticky;
+  top: 74px;
+  height: var(--height);
+  margin-bottom: calc(-1 * var(--height));
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  container-type: inline-size;
+  background: linear-gradient(transparent 14%, #8fc0ff36 70%, var(--bg));
+}
+.track {
+  position: relative;
+}
+.landscape > div {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+.peaks,
+.foothills {
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  mix-blend-mode: multiply;
+  transform: translate3d(calc((100cqw - 100%) * var(--travel)), var(--drop), 0);
+}
+.peaks {
+  background-image: url(/peaks.webp);
+  width: max(325%, 150svh);
+  height: 61%;
+  --drop: calc(28% - var(--reveal) * 28%);
+  opacity: 0.66;
+  mask-image: linear-gradient(
+    transparent,
+    black 14%,
+    black 66%,
+    transparent 98%
+  );
+}
+.foothills {
+  background-image: url(/foothills.webp);
+  width: max(420%, 190svh);
+  height: 47%;
+  --drop: calc(15% - var(--reveal) * 15%);
+  opacity: 0.77;
+}
+.landscape .sunrise {
+  width: clamp(68px, 8vw, 165px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(#ffa070, #ffcf99);
+  box-shadow: 0 0 55px #ffae6955;
+  left: 72%;
+  bottom: 39%;
+  transform: translate3d(calc(35vw - 50vw * var(--travel)), 0, 0);
+}
+@media (max-width: 720px) {
+  .peaks {
+    background-image: url(/peaks-mobile.webp);
+  }
+  .foothills {
+    background-image: url(/foothills-mobile.webp);
+  }
+}
+.landscape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--bg) 5%,
+    color-mix(in srgb, var(--bg) 86%, transparent) 60%,
+    transparent 97%
+  );
+}
+.dark .landscape {
+  background: linear-gradient(var(--bg) 5%, #142448 75%, var(--bg));
+}
+.dark .peaks {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+.dark .foothills {
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+}
+.dark .landscape .sunrise {
+  background: linear-gradient(#fff, #b2ceff);
+  box-shadow: 0 0 65px #9abaff66;
+}
+.track .pill:not(.primary),
+#skills .marquee {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+}
+.track a.pill:not(.primary):hover {
+  background: #244aff;
+}
+@media (min-width: 960px) and (min-height: 660px) and (prefers-reduced-motion: no-preference) {
+  .landscape {
+    --height: calc(100dvh - 184px);
+    position: relative;
+    top: auto;
+  }
+  .peaks {
+    width: 140%;
+    height: min(95%, 50vw);
+    --drop: calc(40% - var(--reveal) * 40%);
+  }
+  .foothills {
+    width: 186%;
+    height: min(65%, 37vw);
+    --drop: calc(18% - var(--reveal) * 18%);
+  }
+  .landscape .sunrise {
+    bottom: min(72%, 37vw);
+    left: 102%;
+    transform: translate3d(
+      calc(-16vw * var(--reveal) - 24vw * var(--travel)),
+      0,
+      0
+    );
+  }
+  .landscape::after {
+    background: linear-gradient(
+      100deg,
+      var(--bg),
+      color-mix(in srgb, var(--bg) 92%, transparent) 38%,
+      transparent 76%
+    );
+    mask-image: linear-gradient(black 76%, transparent);
+  }
+  .track section:is(#about, #experience) p {
+    max-width: min(53vw, 685px);
+  }
+}
+.track section:not(#home) .more {
+  width: fit-content;
+  border-radius: 32px;
+  padding: 10px 18px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  border: 1px solid var(--line);
+}
+.track section:not(#home) .more:hover {
+  border-color: currentColor;
+}
+@media (max-width: 959px),
+  (max-height: 659px),
+  (prefers-reduced-motion: reduce) {
+  .track section:not(#home) {
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--bg) 76%, transparent) 64px calc(100% - 64px),
+      transparent
+    );
+  }
+  .track #contact {
+    padding-bottom: 140px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landscape {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    height: 100%;
+    --travel: 0.92;
+  }
+}

@@ -33,6 +33,7 @@ export const person = {
   name: p.name,
   url: base,
   jobTitle: p.role,
+  sameAs: Object.values(p.socials),
 };
 export function Schema({ data }: { data: object }) {
   return (

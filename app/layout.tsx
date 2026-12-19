@@ -18,7 +18,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <noscript>
           <style>
             {
-              'div[hidden][id^="S:"]{display:contents!important} [aria-busy="true"],.tools button,.rail button,#cursor{display:none!important} .track{scrollbar-width:auto}'
+              'div[hidden][id^="S:"]{display:contents!important} [aria-busy="true"],.tools button,.gallery-fallback button,.rail button,#cursor{display:none!important} .track{scrollbar-width:auto}'
             }
           </style>
         </noscript>
